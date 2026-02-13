@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>365天专属情话</title>
+<style>
+body {
+  margin: 0;
+  background: #fff8f9; /* 备用背景色 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: "Microsoft YaHei", sans-serif;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.card {
+  background: rgba(255,255,255,0.9);
+  padding: 50px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  max-width: 500px;
+  z-index: 10;
+  position: relative;
+}
+
+h1 {
+  font-size: 18px;
+  color: #999;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 22px;
+  color: #444;
+  line-height: 1.8;
+}
+
+.footer {
+  margin-top: 30px;
+  font-size: 14px;
+  color: #bbb;
+}
+
+.bg-image {
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index: 0;
+  opacity:0.3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 固定背景图 -->
+<img id="bg" class="bg-image" src="bg1.jpg" alt="背景图">
+
+<div class="card">
+  <h1 id="date"></h1>
+  <p id="text"></p>
+  <div class="footer">每天都是认真的喜欢 🤍</div>
+</div>
+
+<!-- 音乐 -->
+<audio id="music" autoplay loop>
+  <source src="music1.mp3" type="audio/mpeg">
+  您的浏览器不支持音频播放
+</audio>
+
+<script>
+// ❤️ 这里写你的完整365天情话
+const loveMap = {
+"2-1": "二月开始了，冬天慢慢退场，我对你的喜欢却越来越明显。我爱林可欣。",
+"2-2": "天气还冷，但想到你，心里已经有了春天。我爱林可欣。",
+"2-3": "立春将至，万物准备发芽，我的喜欢也在悄悄生长。我爱林可欣。",
+"2-4": "立春到了，春风有信，我对你的心意也有回应。我爱林可欣。",
+"2-5": "春天第一缕风吹过的时候，我想到的是牵着你的手。我爱林可欣。",
+"2-6": "新的一季开始，我想继续把温柔留给你。我爱林可欣。",
+"2-7": "春寒料峭，但我对你的心意一点都不冷。我爱林可欣。",
+"2-8": "听说春天适合心动，那我刚好一直在心动。我爱林可欣。",
+"2-9": "二月的风有点软，像我想你时的语气。我爱林可欣。",
+"2-10": "日子慢慢向前，我也慢慢更喜欢你。我爱林可欣。",
+"2-11": "今天没有特别节日，但你就是我的特别。我爱林可欣。",
+"2-12": "如果春天有颜色，那一定是你笑的时候。我爱林可欣。",
+"2-13": "情人节前一天，我已经在期待和你有关的未来。我爱林可欣。",
+"2-14": "情人节到了，玫瑰会凋谢，但我对你的认真不会。我爱林可欣。",
+"2-15": "元宵将至，灯火渐亮，我希望陪你走过每个热闹时刻。我爱林可欣。",
+"2-16": "元宵节，月圆人团圆，我更希望身边的人是你。我爱林可欣。",
+"2-17": "春夜渐暖，我想和你慢慢聊到很晚。我爱林可欣。",
+"2-18": "雨水节气到了，万物滋润，我的心也为你柔软。我爱林可欣。",
+"2-19": "雨水轻落，我对你的喜欢也细水长流。我爱林可欣。",
+"2-20": "春天越来越明显，我也越来越确定自己的心意。我爱林可欣。",
+"2-21": "天气转暖的日子里，我想陪你晒太阳。我爱林可欣。",
+"2-22": "今天也许普通，但喜欢你这件事一直不普通。我爱林可欣。",
+"2-23": "春风轻轻吹，我轻轻地想你。我爱林可欣。",
+"2-24": "如果二月有味道，那一定是甜的，因为想到你。我爱林可欣。",
+"2-25": "春天的脚步近了，我想牵着你一起走。我爱林可欣。",
+"2-26": "夜色温柔的时候，我会更想你。我爱林可欣。",
+"2-27": "二月快结束了，但我对你的认真才刚刚开始。我爱林可欣。",
+"2-28": "二月的最后一天，谢谢你让这个冬天变得不冷。我爱林可欣。"
+};
+
+// 获取今天日期
+const today = new Date();
+const month = today.getMonth() + 1; // JS月份从0开始
+const day = today.getDate();
+const key = month + "-" + day;
+
+// 显示日期
+document.getElementById("date").innerText = month + " 月 " + day + " 日";
+
+// 显示当天情话
+if (loveMap[key]) {
+  document.getElementById("text").innerText = loveMap[key];
+} else {
+  document.getElementById("text").innerText = "今天也是喜欢你的一天。我爱林可欣。";
+}
+
+// 播放音乐
+document.getElementById("music").play();
+</script>
+
+</body>
+</html>
