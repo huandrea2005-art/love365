@@ -76,11 +76,7 @@ p {
   
 });
 </audio>
-  // ✅ 新增：点击页面播放音乐
-const audio = document.getElementById("music");
-document.body.addEventListener("click", () => {
-    audio.play();
-});
+  
  
 
 <script>
@@ -132,11 +128,16 @@ if (loveMap[key]) {
   document.getElementById("text").innerText = "今天也是喜欢你的一天。我爱林可欣。";
 }
 
-// 播放音乐
-document.getElementById("music").play();
+
+// 点击页面播放音乐（兼容浏览器自动播放限制）
+const audio = document.getElementById("music");
+document.body.addEventListener("click", () => {
+    audio.play();
+}, { once: true }); // 点击一次即可播放，不会重复绑定
 </script>
 
 </body>
 
 </html>
+
 
